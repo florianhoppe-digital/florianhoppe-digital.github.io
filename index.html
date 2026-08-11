@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florian Hoppe — Automation &amp; Operations Manager</title>
+<meta name="description" content="Portfolio von Florian Hoppe: Automation- und RevOps-Projekte mit n8n, Make.com, HubSpot und KI-Agenten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0d10;
+    --bg-panel: #14171c;
+    --bg-panel-alt: #191d23;
+    --border: #262b33;
+    --border-soft: #1d222a;
+    --text: #e7e9ec;
+    --text-muted: #8b93a1;
+    --text-dim: #545c68;
+    --accent: #e8a33d;
+    --accent-soft: #e8a33d1a;
+    --accent-2: #4fd1c5;
+    --accent-2-soft: #4fd1c51a;
+    --danger: #e2635a;
+    --radius: 10px;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --maxw: 1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, #e8a33d0f, transparent),
+      radial-gradient(ellipse 700px 500px at 100% 10%, #4fd1c50c, transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  ::selection{background:var(--accent); color:#141414;}
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0 0 14px;
+    text-transform:uppercase;
+  }
+  .eyebrow::before{content:"→"; color:var(--text-dim);}
+
+  h1,h2,h3{font-family:var(--mono); font-weight:600; letter-spacing:-0.01em; margin:0;}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:#0b0d10cc;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:var(--mono); font-weight:600; font-size:14.5px; color:var(--text);
+    display:flex; align-items:center; gap:9px; text-decoration:none;
+  }
+  .nav-logo .dot{width:7px; height:7px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 8px 1px #4fd1c599;}
+  .nav-links{display:flex; align-items:center; gap:28px; font-family:var(--mono); font-size:13px;}
+  .nav-links a{text-decoration:none; color:var(--text-muted); transition:color .15s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    font-family:var(--mono); font-size:12.5px; color:var(--bg); background:var(--accent);
+    padding:8px 14px; border-radius:6px; text-decoration:none; font-weight:600;
+    border:1px solid var(--accent);
+  }
+  .nav-mobile-hide{display:flex;}
+  @media (max-width:720px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 64px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr; gap:40px;} }
+
+  .status-line{
+    font-family:var(--mono); font-size:12.5px; color:var(--accent-2);
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid #4fd1c53a; background:var(--accent-2-soft);
+    padding:6px 12px; border-radius:20px; margin-bottom:22px;
+  }
+  .status-line .pulse{
+    width:6px; height:6px; border-radius:50%; background:var(--accent-2);
+    box-shadow:0 0 0 0 #4fd1c566; animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 #4fd1c566;}
+    70%{box-shadow:0 0 0 7px #4fd1c500;}
+    100%{box-shadow:0 0 0 0 #4fd1c500;}
+  }
+
+  .hero h1{font-size:44px; line-height:1.1; margin-bottom:10px;}
+  .hero .role{
+    font-family:var(--mono); font-size:17px; color:var(--accent); margin:0 0 20px; font-weight:500;
+  }
+  .hero .pitch{
+    font-size:16.5px; color:var(--text-muted); max-width:480px; margin:0 0 32px;
+  }
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13.5px; font-weight:600; text-decoration:none;
+    padding:12px 20px; border-radius:7px; display:inline-flex; align-items:center; gap:8px;
+    cursor:pointer; border:1px solid transparent; transition:transform .15s, border-color .15s, background .15s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--accent); color:#14100a;}
+  .btn-primary:hover{background:#f0af52;}
+  .btn-ghost{background:transparent; color:var(--text); border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* terminal panel */
+  .term{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px #000000a0;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:7px;
+    padding:11px 14px; border-bottom:1px solid var(--border-soft);
+    background:var(--bg-panel-alt);
+  }
+  .term-bar span{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .term-bar span:nth-child(1){background:#4a4f58;}
+  .term-bar span:nth-child(2){background:#4a4f58;}
+  .term-bar span:nth-child(3){background:#4a4f58;}
+  .term-bar .term-title{
+    margin-left:8px; font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+  }
+  .term-body{
+    padding:20px 22px 24px; font-family:var(--mono); font-size:13px; min-height:230px;
+  }
+  .term-line{
+    display:flex; gap:10px; opacity:0; transform:translateY(4px);
+    animation:termIn .4s forwards;
+    margin-bottom:9px; white-space:pre-wrap;
+  }
+  .term-line .ok{color:var(--accent-2);}
+  .term-line .tag{color:var(--text-dim); min-width:76px; display:inline-block;}
+  .term-line .val{color:var(--text-muted);}
+  .term-cursor{
+    display:inline-block; width:7px; height:14px; background:var(--accent);
+    animation:blink 1s steps(1) infinite; vertical-align:-2px;
+  }
+  @keyframes termIn{to{opacity:1; transform:translateY(0);}}
+  @keyframes blink{50%{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .term-line{animation:none; opacity:1; transform:none;}
+    .term-cursor{animation:none;}
+    .status-line .pulse{animation:none;}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0;}
+  section h2{font-size:28px; margin-bottom:10px;}
+  .section-intro{color:var(--text-muted); max-width:600px; font-size:15.5px; margin-bottom:44px;}
+
+  .divider{border:none; border-top:1px solid var(--border-soft); margin:0;}
+
+  /* about */
+  .about-text{font-size:16px; color:var(--text-muted); max-width:680px; margin-bottom:32px;}
+  .about-text strong{color:var(--text); font-weight:600;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:9px;}
+  .chip{
+    font-family:var(--mono); font-size:12.5px; color:var(--text-muted);
+    border:1px solid var(--border); padding:6px 12px; border-radius:20px; background:var(--bg-panel);
+  }
+
+  /* projects */
+  .project-list{position:relative;}
+  .project-list::before{
+    content:""; position:absolute; left:15px; top:12px; bottom:12px; width:1px;
+    background:linear-gradient(var(--border), var(--border) 90%, transparent);
+  }
+  @media (max-width:640px){ .project-list::before{display:none;} }
+
+  .project{
+    position:relative;
+    padding-left:44px;
+    margin-bottom:18px;
+  }
+  @media (max-width:640px){ .project{padding-left:0;} }
+
+  .project-node{
+    position:absolute; left:8px; top:26px; width:15px; height:15px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent-2); z-index:2;
+  }
+  @media (max-width:640px){ .project-node{display:none;} }
+
+  .project-card{
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-panel);
+    overflow:hidden;
+  }
+  .project-head{
+    width:100%; text-align:left; background:none; border:none; color:inherit; cursor:pointer;
+    padding:22px 24px; display:flex; flex-direction:column; gap:12px;
+  }
+  .project-head-top{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .project-tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--accent); border:1px solid #e8a33d3a; background:var(--accent-soft);
+    padding:4px 9px; border-radius:5px;
+  }
+  .project-title{font-family:var(--mono); font-size:19px; font-weight:600; margin:0;}
+  .chevron{
+    width:26px; height:26px; border-radius:6px; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:transform .25s, border-color .2s; color:var(--text-muted);
+  }
+  .project-card.open .chevron{transform:rotate(45deg); border-color:var(--accent); color:var(--accent);}
+  .project-teaser{color:var(--text-muted); font-size:14.5px; max-width:640px; margin:0;}
+  .project-badges{display:flex; flex-wrap:wrap; gap:7px;}
+  .badge-sm{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim); border:1px solid var(--border-soft);
+    padding:3px 8px; border-radius:4px;
+  }
+
+  .project-body{
+    max-height:0; overflow:hidden; transition:max-height .35s ease;
+  }
+  .project-card.open .project-body{max-height:6000px;}
+  .project-body-inner{
+    padding:4px 24px 28px; border-top:1px solid var(--border-soft);
+  }
+  .pb-block{margin-top:22px;}
+  .pb-label{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--text-dim); margin:0 0 10px;
+  }
+  .pb-text{font-size:14.5px; color:var(--text-muted); margin:0; max-width:720px;}
+
+  .steps{list-style:none; margin:0; padding:0; counter-reset:step;}
+  .steps li{
+    counter-increment:step; position:relative; padding:0 0 14px 34px; font-size:14.5px; color:var(--text-muted);
+  }
+  .steps li::before{
+    content:counter(step); position:absolute; left:0; top:0;
+    width:22px; height:22px; border-radius:5px; background:var(--bg-panel-alt); border:1px solid var(--border);
+    color:var(--accent-2); font-family:var(--mono); font-size:11px; display:flex; align-items:center; justify-content:center;
+  }
+  .steps li strong{color:var(--text); font-weight:600;}
+
+  .decisions{list-style:none; margin:0; padding:0;}
+  .decisions li{
+    position:relative; padding:0 0 12px 20px; font-size:14.5px; color:var(--text-muted);
+  }
+  .decisions li::before{content:"▸"; position:absolute; left:0; color:var(--accent);}
+  .decisions li strong{color:var(--text); font-weight:600;}
+
+  .shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px;}
+  .shot{
+    border:1px solid var(--border-soft); border-radius:8px; overflow:hidden; cursor:zoom-in;
+    background:var(--bg-panel-alt);
+  }
+  .shot img{aspect-ratio:16/9.4; object-fit:cover; transition:transform .3s;}
+  .shot:hover img{transform:scale(1.03);}
+  .shot-cap{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim); padding:8px 10px;
+  }
+
+  .result-box{
+    border:1px solid #4fd1c52e; background:var(--accent-2-soft); border-radius:8px; padding:16px 18px;
+  }
+  .result-box .pb-label{color:var(--accent-2);}
+  .result-box .pb-text{color:var(--text);}
+
+  .comp-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px;}
+
+  .test-table{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:12.5px; margin-top:6px;}
+  .test-table th, .test-table td{border:1px solid var(--border-soft); padding:8px 10px; text-align:left;}
+  .test-table th{color:var(--text-dim); font-weight:500; background:var(--bg-panel-alt);}
+  .test-table td{color:var(--text-muted);}
+  .status-pill{
+    font-size:11px; padding:2px 7px; border-radius:4px; display:inline-block;
+  }
+  .status-ok{background:#4fd1c51a; color:var(--accent-2);}
+  .status-review{background:#e8a33d1a; color:var(--accent);}
+
+  /* upcoming project */
+  .project-upcoming{
+    border:1px dashed var(--border); border-radius:var(--radius); background:transparent;
+    padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .project-upcoming .project-tag{color:var(--text-dim); border-color:var(--border-soft); background:transparent;}
+  .project-upcoming .project-title{color:var(--text-dim); font-size:16px;}
+  .project-upcoming p{color:var(--text-dim); font-size:13.5px; margin:4px 0 0;}
+
+  /* stack */
+  .stack-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:24px;}
+  .stack-group{border:1px solid var(--border-soft); border-radius:var(--radius); padding:18px 20px; background:var(--bg-panel);}
+  .stack-group h3{font-size:13px; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; margin-bottom:14px;}
+  .stack-group .chip-row{gap:7px;}
+  .stack-group .chip{background:var(--bg-panel-alt);}
+
+  /* contact */
+  .contact-box{
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-panel);
+    padding:40px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
+  }
+  .contact-box h2{font-size:24px; margin-bottom:8px;}
+  .contact-box p{color:var(--text-muted); margin:0; font-size:14.5px;}
+  .contact-links{display:flex; gap:12px; flex-wrap:wrap;}
+
+  footer{
+    border-top:1px solid var(--border-soft); padding:26px 0; margin-top:20px;
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+  }
+
+  /* lightbox */
+  .lightbox{
+    position:fixed; inset:0; background:#050607e8; display:none; align-items:center; justify-content:center;
+    z-index:100; padding:40px; backdrop-filter:blur(4px);
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:min(1100px,100%); max-height:85vh; border-radius:8px; border:1px solid var(--border);}
+  .lightbox-close{
+    position:absolute; top:24px; right:28px; width:38px; height:38px; border-radius:50%;
+    background:var(--bg-panel); border:1px solid var(--border); color:var(--text); cursor:pointer; font-size:18px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo"><span class="dot"></span>Florian Hoppe</a>
+    <nav class="nav-links nav-mobile-hide">
+      <a href="#about">Über mich</a>
+      <a href="#projects">Projekte</a>
+      <a href="#stack">Tech-Stack</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+    <a class="nav-cta" href="mailto:florianhoppe34@gmail.com">CV anfragen</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status-line"><span class="pulse"></span>Verfügbar für neue Rollen</div>
+        <h1>Florian Hoppe</h1>
+        <p class="role">Automation &amp; Operations Manager</p>
+        <p class="pitch">Ich verbinde Marketing-, Sales- und Service-Systeme durch Automation — von der ersten Prozessidee bis zum produktiven n8n- oder Make.com-Workflow, oft mit einem KI-Modell als Entscheidungsschicht.</p>
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">Projekte ansehen</a>
+          <a href="#contact" class="btn btn-ghost">Kontakt aufnehmen</a>
+        </div>
+      </div>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar">
+          <span></span><span></span><span></span>
+          <span class="term-title">system_status.sh</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">Hintergrund</div>
+      <h2 style="margin-bottom:24px;">Über mich</h2>
+      <p class="about-text">
+        Ich komme aus dem <strong>Performance Marketing</strong> und habe mich in den letzten Monaten gezielt auf
+        <strong>No-Code- und Low-Code-Automation</strong> spezialisiert — mit einer rund zweimonatigen Vollzeit-Weiterbildung
+        zum Automation Engineer als Fundament. Heute baue ich Workflows, die CRM-, Analytics-, Ticket- und ERP-Systeme
+        über Tools wie <strong>n8n</strong> und <strong>Make.com</strong> miteinander verbinden und KI-Modelle dort einsetze,
+        wo sie echten Mehrwert schaffen: bei Intent-Erkennung, Dokumentenauswertung oder strukturierten Analysen.
+        Mein Ziel ist eine Rolle, in der ich diese Automatisierungskompetenz mit Prozess- und Team-Verantwortung verbinden kann.
+      </p>
+      <div class="chip-row">
+        <span class="chip">n8n</span>
+        <span class="chip">Make.com</span>
+        <span class="chip">HubSpot</span>
+        <span class="chip">Zapier</span>
+        <span class="chip">Apps Script</span>
+        <span class="chip">OpenAI API</span>
+        <span class="chip">GA4 / Looker Studio</span>
+        <span class="chip">Python / FastAPI</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Projekte</div>
+      <h2>Case Studies</h2>
+      <p class="section-intro">Drei Automatisierungsprojekte, vom Prototyp bis zum funktionierenden End-to-End-Workflow — inklusive Architektur, technischer Entscheidungen und Screenshots.</p>
+
+      <div class="project-list">
+
+        <!-- Project 1: Customer-Service-Pilot -->
+        <div class="project">
+          <div class="project-node"></div>
+          <div class="project-card" data-project>
+            <button class="project-head" data-toggle aria-expanded="false">
+              <div class="project-head-top">
+                <span class="project-tag">Agent &amp; Ticketing</span>
+                <span class="chevron">+</span>
+              </div>
+              <h3 class="project-title">Customer-Service-Pilot</h3>
+              <p class="project-teaser">Ein KI-Agent übernimmt eingehende Service-Tickets, erkennt das Anliegen automatisch und schreibt Fallzusammenfassung, Antwortentwurf und ERP-Daten direkt ins Ticket.</p>
+              <div class="project-badges">
+                <span class="badge-sm">n8n</span>
+                <span class="badge-sm">Zammad</span>
+                <span class="badge-sm">GPT-4.1 mini</span>
+                <span class="badge-sm">Python / FastAPI</span>
+                <span class="badge-sm">SQLite</span>
+                <span class="badge-sm">Docker</span>
+              </div>
+            </button>
+
+            <div class="project-body">
+              <div class="project-body-inner">
+
+                <div class="pb-block">
+                  <p class="pb-label">Ausgangslage</p>
+                  <p class="pb-text">Ein Großteil eingehender Kundenanfragen dreht sich um wiederkehrende Themen — Bestellstatus, falsche oder beschädigte Lieferungen, Stornierungen. Bislang muss dafür jemand manuell im ERP nachschauen und die Informationen im Ticket zusammentragen. Dieses Projekt zeigt einen KI-Agenten, der eingehende Service-E-Mails direkt am Ticket-Eingang übernimmt, das Anliegen klassifiziert und alle relevanten Infos strukturiert ins Ticket schreibt.</p>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Prozessübersicht</p>
+                  <ol class="steps">
+                    <li><strong>Ticket-Eingang:</strong> Eine eingehende Service-E-Mail erzeugt automatisch ein Ticket in Zammad, per Webhook an n8n übergeben.</li>
+                    <li><strong>Kontextaufbereitung:</strong> Der Workflow ruft die Ticketdaten ab und bereitet den Kontext für die Weiterverarbeitung auf.</li>
+                    <li><strong>Intent-Erkennung:</strong> GPT-4.1 mini klassifiziert das Anliegen in Bestellstatus, falsche Lieferung, beschädigte Lieferung oder Stornierung.</li>
+                    <li><strong>Routing per Switch:</strong> Fälle mit geringer Erkennungssicherheit werden zur manuellen Prüfung markiert statt automatisch weiterverarbeitet.</li>
+                    <li><strong>ERP-Abfrage:</strong> Der Agent ruft gezielt Bestelldaten über eine containerisierte REST-API ab (Python/FastAPI, SQLite).</li>
+                    <li><strong>Antwortgenerierung:</strong> Das Modell formuliert Intent, Automatisierungs-Empfehlung, Response-Confidence, Fallzusammenfassung, Antwortentwurf und ERP-Übersicht.</li>
+                    <li><strong>Rückschreiben ins Ticket:</strong> Die strukturierte Ausgabe landet als formatierte Notiz direkt im Zammad-Ticket.</li>
+                  </ol>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Zentrale technische Entscheidungen</p>
+                  <ul class="decisions">
+                    <li><strong>Ticket- statt Chat-Einstieg:</strong> Umstellung von einem Chat-Trigger auf einen Ticket-/E-Mail-Trigger, damit der Copilot dort ansetzt, wo Anfragen im Service-Alltag tatsächlich eingehen.</li>
+                    <li><strong>Mehrklassige Intent-Erkennung:</strong> Statt nur Bestellstatus erkennt der Agent mehrere Anliegen-Typen und leistet so für einen größeren Teil des Anfragevolumens automatisiert Vorarbeit.</li>
+                    <li><strong>Tool-Calling statt freiem Prompting:</strong> Bestelldaten werden aktiv über ein definiertes Tool abgerufen — das verhindert Halluzinationen bei konkreten Fakten wie Status oder Sendungsnummer.</li>
+                    <li><strong>Eigenständiges Demo-ERP:</strong> SQLite und eine selbst gebaute FastAPI dienen bewusst als Ersatz für ein reales CRM/ERP, um den vollständigen Ablauf nachvollziehbar zu machen.</li>
+                  </ul>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Screenshots</p>
+                  <div class="shots">
+                    <div class="shot" data-lightbox data-full="assets/csp-n8n-workflow.png">
+                      <img src="assets/csp-n8n-workflow.png" alt="n8n-Workflow des Customer-Service-Piloten" loading="lazy">
+                      <div class="shot-cap">n8n-Workflow: Ticket-Eingang → Intent-Erkennung → ERP-Abfrage → Rückschreibung</div>
+                    </div>
+                    <div class="shot" data-lightbox data-full="assets/csp-zammad-ticket.png">
+                      <img src="assets/csp-zammad-ticket.png" alt="Zammad-Ticket mit automatisch erstellter Copilot-Notiz" loading="lazy">
+                      <div class="shot-cap">Zammad-Ticket mit automatischer Copilot-Notiz</div>
+                    </div>
+                    <div class="shot" data-lightbox data-full="assets/csp-vscode-structure.png">
+                      <img src="assets/csp-vscode-structure.png" alt="Projektstruktur in VS Code" loading="lazy">
+                      <div class="shot-cap">Projektstruktur: Datenbank, Service-Schicht, REST-API</div>
+                    </div>
+                    <div class="shot" data-lightbox data-full="assets/csp-sqlite-db.png">
+                      <img src="assets/csp-sqlite-db.png" alt="SQLite-Demo-Datenbank mit Testbestellungen" loading="lazy">
+                      <div class="shot-cap">SQLite-Demo-Datenbank mit Testbestellungen</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pb-block result-box">
+                  <p class="pb-label">Ergebnis</p>
+                  <p class="pb-text">Ein funktionierender Prototyp eines LLM-Agenten mit Tool-Calling, direkt eingebettet in den realen Service-Workflow über ein Ticket-System — vom automatischen Eingang über Intent-Erkennung und gezielten Datenabruf bis zur strukturierten Rückschreibung. Als Nächstes ist ein @copilot-Befehl direkt im Ticket geplant, über den Mitarbeitende gezielt Rückfragen stellen können.</p>
+                  <div class="comp-tags">
+                    <span class="badge-sm">LLM-Agenten &amp; Tool-Calling</span>
+                    <span class="badge-sm">Intent-Erkennung</span>
+                    <span class="badge-sm">Ticket-System-Integration</span>
+                    <span class="badge-sm">REST-API-Entwicklung</span>
+                    <span class="badge-sm">Containerisierung</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Cross-Channel Reporting Automation -->
+        <div class="project">
+          <div class="project-node"></div>
+          <div class="project-card" data-project>
+            <button class="project-head" data-toggle aria-expanded="false">
+              <div class="project-head-top">
+                <span class="project-tag">Cross-Channel Data</span>
+                <span class="chevron">+</span>
+              </div>
+              <h3 class="project-title">Cross-Channel Reporting Automation</h3>
+              <p class="project-teaser">Zwei getrennte Systeme, ein Dashboard: HubSpot- und GA4-Daten laufen automatisiert zusammen, werden historisiert und wöchentlich per KI-Analyse ausgewertet und versendet.</p>
+              <div class="project-badges">
+                <span class="badge-sm">n8n</span>
+                <span class="badge-sm">HubSpot API</span>
+                <span class="badge-sm">GA4 Data API</span>
+                <span class="badge-sm">Looker Studio</span>
+                <span class="badge-sm">OpenAI API</span>
+                <span class="badge-sm">Gmail API</span>
+              </div>
+            </button>
+
+            <div class="project-body">
+              <div class="project-body-inner">
+
+                <div class="pb-block">
+                  <p class="pb-label">Ausgangslage</p>
+                  <p class="pb-text">Marketing- und Vertriebsteams arbeiten oft mit getrennten Systemen — einem CRM für Leads und einem Analytics-Tool für Website-Traffic. Ohne Automatisierung bedeutet das manuelles Zusammentragen von Zahlen, verzögerte Reaktionszeiten und Reports, die im Kalender versanden. Diese Case Study zeigt, wie sich zwei unabhängige Datenquellen automatisiert zusammenführen, historisch protokollieren, visualisieren und wöchentlich KI-gestützt auswerten lassen — vollständig ohne manuellen Eingriff.</p>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Prozessübersicht — drei parallele Stränge</p>
+                  <ol class="steps">
+                    <li><strong>Erfassung HubSpot:</strong> Ein zeitgesteuerter Trigger ruft periodisch neue Kontakte ab, vergleicht sie gegen den letzten Stand und zählt tatsächlich neue Leads.</li>
+                    <li><strong>Erfassung GA4:</strong> Da GA4 keine Webhooks unterstützt, läuft dies per Polling gegen die Data API; die Differenz aktiver Nutzer wird berechnet und geloggt.</li>
+                    <li><strong>Wöchentliche Auswertung:</strong> Ein Freitags-Trigger liest die komplette Historie, aggregiert die Werte pro Quelle und übergibt sie an ein KI-Modell, das Trend-Einordnung, Bestwert-Tag und Handlungsempfehlung als JSON liefert — automatisch per E-Mail verschickt, parallel zum PDF-Dashboard aus Looker Studio.</li>
+                  </ol>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Zentrale technische Entscheidungen</p>
+                  <ul class="decisions">
+                    <li><strong>Polling statt Webhook bei GA4:</strong> Da GA4 keine Webhook-Funktion bietet, bewusste Entscheidung für Intervall-Polling mit State-Vergleich statt einer unvollständigen Lösung.</li>
+                    <li><strong>Trennung von State und Historie:</strong> Eine schlanke State-Tabelle für schnelle Vergleiche, ein Google Sheet als lesbare, erweiterbare Datengrundlage für Visualisierung und Analyse.</li>
+                    <li><strong>Zählen statt Ja/Nein:</strong> Statt nur "neue Aktivität" zu erfassen, wird die tatsächliche Anzahl neuer Leads bzw. die Nutzer-Differenz berechnet — das macht die Auswertung erst aussagekräftig.</li>
+                    <li><strong>Strukturierte KI-Ausgabe:</strong> Die Analyse kommt als valides JSON mit festen Feldern statt freiem Fließtext — zuverlässig weiterverarbeitbar für E-Mails oder künftige Dashboard-Integration.</li>
+                  </ul>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Screenshots</p>
+                  <div class="shots">
+                    <div class="shot" data-lightbox data-full="assets/ccr-architecture.png">
+                      <img src="assets/ccr-architecture.png" alt="Architekturübersicht: HubSpot und GA4 zu n8n-Workflow zu Dashboard" loading="lazy">
+                      <div class="shot-cap">Architekturübersicht: HubSpot &amp; GA4 → n8n → Dashboard</div>
+                    </div>
+                    <div class="shot" data-lightbox data-full="assets/ccr-n8n-workflow.png">
+                      <img src="assets/ccr-n8n-workflow.png" alt="n8n-Workflow mit drei parallelen Strängen" loading="lazy">
+                      <div class="shot-cap">n8n-Workflow: HubSpot-, GA4-Erfassung und wöchentliche Auswertung</div>
+                    </div>
+                    <div class="shot" data-lightbox data-full="assets/ccr-looker-dashboard.png">
+                      <img src="assets/ccr-looker-dashboard.png" alt="Looker-Studio-Dashboard mit aktiven Nutzern und neuen Leads" loading="lazy">
+                      <div class="shot-cap">Looker-Studio-Dashboard: aktive Nutzer (GA4) &amp; neue Leads (HubSpot)</div>
+                    </div>
+                    <div class="shot" data-lightbox data-full="assets/ccr-weekly-email.png">
+                      <img src="assets/ccr-weekly-email.png" alt="Automatisch versendeter Wochenbericht per E-Mail" loading="lazy">
+                      <div class="shot-cap">Automatisch versendeter Wochenbericht mit KI-Handlungsempfehlung</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pb-block result-box">
+                  <p class="pb-label">Ergebnis</p>
+                  <p class="pb-text">Der vollständige Automatisierungs-Zyklus von der API-Anbindung mehrerer Systeme über State-Management und Datenmodellierung bis zur KI-gestützten Analyse und automatisiertem Reporting — praktisch gezeigt, wie sich Marketing-Kennzahlen aus getrennten Systemen ohne manuellen Aufwand zusammenführen und in konkrete wöchentliche Handlungsempfehlungen übersetzen lassen.</p>
+                  <div class="comp-tags">
+                    <span class="badge-sm">API-Integration (REST, OAuth2)</span>
+                    <span class="badge-sm">State-Management</span>
+                    <span class="badge-sm">KI-Prompting &amp; strukturierte Ausgabe</span>
+                    <span class="badge-sm">Datenvisualisierung</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Compliance Guardian -->
+        <div class="project">
+          <div class="project-node"></div>
+          <div class="project-card" data-project>
+            <button class="project-head" data-toggle aria-expanded="false">
+              <div class="project-head-top">
+                <span class="project-tag">Compliance &amp; Finance</span>
+                <span class="chevron">+</span>
+              </div>
+              <h3 class="project-title">Compliance Guardian</h3>
+              <p class="project-teaser">Rechnungsprüfung nach §14 UStG läuft automatisiert in drei Stufen — inklusive konfidenzbasiertem KI-Namensabgleich, differenzierter Fehlerbehandlung und zwei Rückführungspfaden.</p>
+              <div class="project-badges">
+                <span class="badge-sm">Make.com</span>
+                <span class="badge-sm">Google Drive</span>
+                <span class="badge-sm">OpenAI / ChatGPT</span>
+                <span class="badge-sm">Google Sheets</span>
+                <span class="badge-sm">Gmail</span>
+              </div>
+            </button>
+
+            <div class="project-body">
+              <div class="project-body-inner">
+
+                <div class="pb-block">
+                  <p class="pb-label">Ausgangslage</p>
+                  <p class="pb-text">Rechnungsprüfung ist in vielen Unternehmen ein manueller, fehleranfälliger Prozess: Eingehende Rechnungen müssen gegen die ursprüngliche Bestellung und gegen gesetzliche Pflichtangaben nach §14 UStG abgeglichen werden, bevor eine Freigabe erfolgen darf. Am Beispiel der fiktiven Traditio GmbH zeigt dieses Projekt, wie sich dieser dreistufige Prüfprozess automatisieren lässt — inklusive KI-gestützter Dokumentenauswertung und differenzierter Fehlerbehandlung.</p>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Prozessübersicht</p>
+                  <ol class="steps">
+                    <li><strong>Datenextraktion:</strong> Relevante Rechnungsdaten werden aus der PDF extrahiert (Lieferant, Rechnungsnummer, Auftrags-ID, Beträge, Pflichtangaben).</li>
+                    <li><strong>Auftragsabgleich:</strong> Soll-/Ist-Vergleich von Menge, Einzelpreis und Nettosumme gegen die hinterlegte Auftragsliste.</li>
+                    <li><strong>Namensprüfung (KI):</strong> Abgleich von Rechnungsabsender und hinterlegtem Lieferanten inklusive Konfidenzwert (Schwelle ≥ 90 %).</li>
+                    <li><strong>Compliance-Check (KI):</strong> Abgleich gegen das hinterlegte Regelwerk nach §14 UStG (Regeln R1–R10).</li>
+                    <li><strong>Freigabe oder Fehlerlog:</strong> Nur bei drei erfolgreichen Checks wird automatisch freigegeben; sonst wird der Fehler zentral protokolliert und die Buchhaltung per E-Mail benachrichtigt.</li>
+                  </ol>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Zentrale technische Entscheidungen</p>
+                  <ul class="decisions">
+                    <li><strong>Konfidenzbasierter Namensabgleich:</strong> Der KI-Abgleich liefert einen Prozentwert statt nur Ja/Nein — verhindert, dass geringfügige Schreibweise-Unterschiede automatisch als Fehler gewertet werden, markiert unsichere Fälle aber korrekt zur manuellen Prüfung.</li>
+                    <li><strong>Zwei getrennte Rückführungspfade:</strong> Fehler, die eine neue Rechnung erfordern, und Fehler, die nur interne Klärung brauchen, laufen über unterschiedliche Wege zurück in den Prozess.</li>
+                    <li><strong>Regelwerk als eigene Datenquelle:</strong> Die zehn Pflichtangaben nach §14 UStG liegen als eigene, wartbare Tabelle vor statt hartkodiert im Workflow.</li>
+                    <li><strong>Trennung von Fehlerlog und Prüfprotokoll:</strong> Ermöglicht Nachverfolgbarkeit sowohl auf Fehler- als auch auf Rechnungsebene.</li>
+                  </ul>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Screenshots</p>
+                  <div class="shots">
+                    <div class="shot" data-lightbox data-full="assets/cg-process-diagram.png">
+                      <img src="assets/cg-process-diagram.png" alt="Prozessübersicht Compliance Guardian" loading="lazy">
+                      <div class="shot-cap">Prozessübersicht: Datenextraktion, dreistufige Prüfung, Fehlerlog</div>
+                    </div>
+                    <div class="shot" data-lightbox data-full="assets/cg-make-scenario.png">
+                      <img src="assets/cg-make-scenario.png" alt="Make.com-Szenario Compliance Guardian" loading="lazy">
+                      <div class="shot-cap">Make.com-Szenario: Datenextraktion, KI-/Regelprüfung, Rückführung</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pb-block">
+                  <p class="pb-label">Testergebnisse</p>
+                  <table class="test-table">
+                    <thead>
+                      <tr><th>Rechnung</th><th>Lieferant</th><th>Auftrag</th><th>Namenskonfidenz</th><th>Compliance</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>RE-9904</td><td>TechCorp GmbH</td><td>OK</td><td>100%</td><td>OK</td><td><span class="status-pill status-ok">Freigegeben</span></td></tr>
+                      <tr><td>RE-9903</td><td>DesignStudio Berlin</td><td>OK</td><td>95%</td><td>Fehler (Steuernummer fehlt)</td><td><span class="status-pill status-review">Manuelle Prüfung</span></td></tr>
+                      <tr><td>RE-9902</td><td>Mueller &amp; Soehne</td><td>Fehler (Menge/Summe)</td><td>100%</td><td>Fehler (Zeitpunkt fehlt)</td><td><span class="status-pill status-review">Manuelle Prüfung</span></td></tr>
+                      <tr><td>RE-9901</td><td>TechCorp</td><td>OK</td><td>70%</td><td>Fehler (Zeitpunkt fehlt)</td><td><span class="status-pill status-review">Manuelle Prüfung</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="pb-block result-box">
+                  <p class="pb-label">Ergebnis</p>
+                  <p class="pb-text">Eine mehrstufige, KI-gestützte Prüflogik mit differenzierter Fehlerbehandlung: Statt einer einfachen Ja/Nein-Automatisierung entstand ein System, das zwischen Fehlerarten unterscheidet, passende Rückführungswege wählt und durch konfidenzbasierte Schwellenwerte Fehlalarme vermeidet — validiert mit vier realistischen Testrechnungen.</p>
+                  <div class="comp-tags">
+                    <span class="badge-sm">Prozessmodellierung (BPMN)</span>
+                    <span class="badge-sm">KI-Dokumentenauswertung</span>
+                    <span class="badge-sm">konfidenzbasierte Entscheidungslogik</span>
+                    <span class="badge-sm">Datenmodellierung</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming project placeholder -->
+        <div class="project">
+          <div class="project-node" style="border-color:var(--border);"></div>
+          <div class="project-upcoming">
+            <div>
+              <span class="project-tag">Lead Scoring &amp; Segmentierung</span>
+              <h3 class="project-title">Lead-Segmentierung</h3>
+              <p>In Vorbereitung — nächstes Case-Study-Projekt.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="eyebrow">Tech-Stack</div>
+      <h2 style="margin-bottom:36px;">Werkzeuge, die ich einsetze</h2>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Automation &amp; Orchestrierung</h3>
+          <div class="chip-row">
+            <span class="chip">n8n</span>
+            <span class="chip">Make.com</span>
+            <span class="chip">Zapier</span>
+            <span class="chip">Google Apps Script</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>CRM &amp; Marketing</h3>
+          <div class="chip-row">
+            <span class="chip">HubSpot</span>
+            <span class="chip">Zoho</span>
+            <span class="chip">Airtable</span>
+            <span class="chip">Meta Ads</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>KI &amp; Daten</h3>
+          <div class="chip-row">
+            <span class="chip">OpenAI API</span>
+            <span class="chip">GPT-4.1 mini</span>
+            <span class="chip">strukturierte Prompts</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>Entwicklung &amp; Infrastruktur</h3>
+          <div class="chip-row">
+            <span class="chip">Python</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">Docker</span>
+            <span class="chip">SQLite</span>
+            <span class="chip">REST-APIs</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>Reporting &amp; Analytics</h3>
+          <div class="chip-row">
+            <span class="chip">Google Analytics 4</span>
+            <span class="chip">Looker Studio</span>
+            <span class="chip">Google Sheets</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2>Lass uns sprechen.</h2>
+          <p>Offen für Rollen im Automation-, RevOps- oder Ops-Manager-Umfeld — intern, remote oder in Leipzig.</p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:florianhoppe34@gmail.com">florianhoppe34@gmail.com</a>
+          <a class="btn btn-ghost" href="tel:017684324926">0176 / 84324926</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Florian Hoppe</span>
+    <span>Gebaut mit n8n-Denke, HTML &amp; ein bisschen KI</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Schließen">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  // Accordion
+  document.querySelectorAll('[data-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('[data-project]');
+      const isOpen = card.classList.contains('open');
+      card.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('[data-lightbox]').forEach(el => {
+    el.addEventListener('click', () => {
+      lightboxImg.src = el.getAttribute('data-full');
+      lightboxImg.alt = el.querySelector('img').alt;
+      lightbox.classList.add('open');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') lightbox.classList.remove('open'); });
+
+  // Terminal typing sequence
+  const lines = [
+    {tag:'$', val:'system status', plain:true},
+    {tag:'[ok]', val:'n8n workflow engine ......... connected'},
+    {tag:'[ok]', val:'HubSpot API .................. authenticated'},
+    {tag:'[ok]', val:'Google Analytics 4 ........... polling'},
+    {tag:'[ok]', val:'OpenAI API .................... ready'},
+    {tag:'[ok]', val:'Ticket-System (Zammad) ........ verbunden'},
+    {tag:'>', val:'Bereit für neue Herausforderungen', plain:true}
+  ];
+  const termBody = document.getElementById('termBody');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderLine(l, i){
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    if(!reduced) div.style.animationDelay = (i*0.35)+'s';
+    if(l.plain){
+      div.innerHTML = '<span class="tag">'+l.tag+'</span><span class="val">'+l.val+'</span>';
+    } else {
+      div.innerHTML = '<span class="ok">'+l.tag+'</span><span class="val">'+l.val+'</span>';
+    }
+    termBody.appendChild(div);
+  }
+  lines.forEach(renderLine);
+  const cursor = document.createElement('span');
+  cursor.className = 'term-cursor';
+  termBody.appendChild(cursor);
+</script>
+
+</body>
+</html>
